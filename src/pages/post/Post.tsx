@@ -2,9 +2,9 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { useGetPostById } from "../../hooks"
 import { useEffect, useState } from "react"
 import { PostCard } from "../../components/post-list/post-card/PostCard"
-import styles from './post.module.css'
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
+import styles from './post.module.css'
 
 
 export function PostPage() {
@@ -50,12 +50,14 @@ export function PostPage() {
         <div className={styles.commentsSection}>
             <form onSubmit={handleSubmit}>
                 <ReactQuill 
+                    className={styles.quillEditor}
                     theme="snow" 
                     value={content} 
-                    onChange={setContent} 
+                    onChange={setContent}
+                    placeholder="Введіть ваше повідомлення тут..." 
                 />
-                <button type="submit" style={{ marginTop: '10px' }}>
-                    Отправить данные
+                <button type="submit" className={styles.submitButton}>
+                    Надіслати <span>→</span>
                 </button>
             </form>
         </div>

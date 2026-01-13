@@ -20,7 +20,7 @@ export function useGetPostById({id}: UseGetPostByIdParams): UseGetPostByIdContra
 
     async function getPostById({id}: UseGetPostByIdParams) {
         try {
-            const response = await fetch(`${API_URL}/posts/${id}`) 
+            const response = await fetch(`${API_URL}/posts/${id}?include=comments`) 
             if(response.ok){
                 const data: Post  = await response.json()
                 setPost(data)
