@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { PostCard } from "../../components/post-list/post-card/PostCard"
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
+import { Comments } from "../../components"
 import styles from './post.module.css'
 
 
@@ -30,11 +31,6 @@ export function PostPage() {
         navigate('/posts')
         return null;
     }
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        
-        console.log(content);
-    };
     return <div className={styles.postPage}>
         <div>
             <PostCard 
@@ -48,7 +44,7 @@ export function PostPage() {
             />        
         </div>
         <div className={styles.commentsSection}>
-            <form onSubmit={handleSubmit}>
+            <form>
                 <ReactQuill 
                     className={styles.quillEditor}
                     theme="snow" 
