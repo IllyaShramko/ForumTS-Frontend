@@ -1,3 +1,5 @@
+import { Comment } from "../../shared/types";
+
 export interface CommentsProps {
-    postId: number;
+    comments: Comment[];
 }

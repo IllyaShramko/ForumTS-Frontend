@@ -4,8 +4,9 @@ import { useGetCommentsByPostId } from "../../hooks";
 import { CommentsProps } from "./comment.types";
 import ReactQuill from "react-quill-new";
 import 'react-quill-new/dist/quill.snow.css';
+import { CommentsItem } from "./comments-item/CommentsItem";
 
-export function Comments({ postId }: CommentsProps) {
+export function Comments({ comments }: CommentsProps) {
     const [content, setContent] = useState<string>("");
     
     const handleSubmit = async (e: React.FormEvent) => {
@@ -14,19 +15,22 @@ export function Comments({ postId }: CommentsProps) {
         console.log(content)
     };
     return <div className={styles.commentsSection}>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className={styles.commentForm}>
                 <ReactQuill 
+                    className={styles.quillEditor}
                     theme="snow" 
                     value={content} 
-                    onChange={setContent} 
-                    className={styles.quillEditor}
+                    onChange={setContent}
+                    placeholder="Введіть ваше повідомлення тут..." 
                 />
-                <button className={styles.submitButton} type="submit" style={{ marginTop: '10px' }}>
-                    Опублікувати коментар
+                <button type="submit" className={styles.submitButton}>
+                    Надіслати <span>→</span>
                 </button>
             </form>
             <div className={styles.commentsList}>
-                <h2>Немає коментарів... Почніть бесіду</h2>
+                {comments.map(comment => (
+                    <CommentsItem key={comment.id} comment={comment} />
+                ))}
             </div>
         </div>
 }

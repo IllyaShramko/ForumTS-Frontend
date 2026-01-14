@@ -43,20 +43,7 @@ export function PostPage() {
                 likes={post.likes}
             />        
         </div>
-        <div className={styles.commentsSection}>
-            <form>
-                <ReactQuill 
-                    className={styles.quillEditor}
-                    theme="snow" 
-                    value={content} 
-                    onChange={setContent}
-                    placeholder="Введіть ваше повідомлення тут..." 
-                />
-                <button type="submit" className={styles.submitButton}>
-                    Надіслати <span>→</span>
-                </button>
-            </form>
-        </div>
+        <Comments comments={post.comments}/>
     </div>
     }
 

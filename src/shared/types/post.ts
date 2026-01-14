@@ -1,5 +1,6 @@
 import { User } from "./user";
 import { PostTag } from "./tag";
+import { Comment } from "./comment";
 
 export interface Post {
     id: number,
@@ -8,5 +9,6 @@ export interface Post {
     description: string,
     tags: PostTag[],
     createdBy: User,
-    likes: number[]
+    likes: number[],
+    comments: Comment[]
 }
